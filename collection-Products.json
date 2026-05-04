@@ -1,0 +1,1394 @@
+{
+  "info": {
+    "_postman_id": "63f35df5-894b-4c57-83d2-f29433c0f8fe",
+    "name": "Products",
+    "description": "The API to test the website fakestoreapi focus on Products services:\n\n### API Tested\n\n- Get products\n        \n- Add new product  \n    \n- Update products  \n \n- Update product\n    \n- Delete product  \n\n### Variables\n\n- Global and collection variables\n\n",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8142689"
+  },
+  "item": [
+    {
+      "name": "Get All Products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonBody = pm.response.json();",
+              "const expectedSchema = {",
+              "    \"type\": \"array\",",
+              "    \"items\": [",
+              "        {",
+              "            \"type\": \"object\",",
+              "            \"properties\": {",
+              "                \"id\": {",
+              "                    \"type\": \"integer\"",
+              "                },",
+              "                \"title\": {",
+              "                    \"type\": \"string\"",
+              "                },",
+              "                \"price\": {",
+              "                    \"type\": \"number\"",
+              "                },",
+              "                \"description\": {",
+              "                    \"type\": \"string\"",
+              "                },",
+              "                \"category\": {",
+              "                    \"type\": \"string\"",
+              "                },",
+              "                \"image\": {",
+              "                    \"type\": \"string\"",
+              "                },",
+              "                \"rating\": {",
+              "                    \"type\": \"object\",",
+              "                    \"properties\": {",
+              "                        \"rate\": {",
+              "                            \"type\": \"number\"",
+              "                        },",
+              "                        \"count\": {",
+              "                            \"type\": \"integer\"",
+              "                        }",
+              "                    },",
+              "                    \"required\": [",
+              "                        \"rate\",",
+              "                        \"count\"",
+              "                    ]",
+              "                }",
+              "            },",
+              "            \"required\": [",
+              "                \"id\",",
+              "                \"title\",",
+              "                \"price\",",
+              "                \"description\",",
+              "                \"category\",",
+              "                \"image\",",
+              "                \"rating\"",
+              "            ]",
+              "        }",
+              "    ]",
+              "};",
+              "",
+              "const singleProductSchema = {",
+              "    \"type\": \"object\",",
+              "    \"properties\": {",
+              "        \"id\": {",
+              "            \"type\": \"integer\"",
+              "        },",
+              "        \"title\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"price\": {",
+              "            \"type\": \"number\"",
+              "        },",
+              "        \"description\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"category\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"image\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"rating\": {",
+              "            \"type\": \"object\",",
+              "            \"properties\": {",
+              "                \"rate\": {",
+              "                    \"type\": \"number\"",
+              "                },",
+              "                \"count\": {",
+              "                    \"type\": \"integer\"",
+              "                }",
+              "            },",
+              "            \"required\": [",
+              "                \"rate\",",
+              "                \"count\"",
+              "            ]",
+              "        }",
+              "    },",
+              "    \"required\": [",
+              "        \"id\",",
+              "        \"title\",",
+              "        \"price\",",
+              "        \"description\",",
+              "        \"category\",",
+              "        \"image\",",
+              "        \"rating\"",
+              "    ]",
+              "};",
+              "",
+              "pm.test(\"Response status code should be 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is array and not empty\", () => {",
+              "    pm.expect(jsonBody).to.be.a('array').and.not.be.empty;",
+              "});",
+              "",
+              "pm.test(\"Schema validation for each product\", () => {",
+              "    jsonBody.forEach( (item) => {",
+              "        pm.expect(item).to.be.jsonSchema(singleProductSchema)",
+              "    });",
+              "});",
+              "",
+              "pm.test(\"Response length is 20 products\", () => {",
+              "    pm.expect(jsonBody.length).to.be.eql(20);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Category",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonBody = pm.response.json();",
+              "const expectedCategory = [",
+              "    \"electronics\",",
+              "    \"men's clothing\",",
+              "    \"jewelery\",",
+              "    \"women's clothing\"",
+              "];",
+              "",
+              "const expectedSchema = {",
+              "    \"type\": \"array\",",
+              "    \"items\": [",
+              "        {\"type\": \"string\"},",
+              "        {\"type\": \"string\"},",
+              "        {\"type\": \"string\"},",
+              "        {\"type\": \"string\"}",
+              "    ]",
+              "}",
+              "",
+              "pm.test(\"Response status code should be 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is array and not empty\", () => {",
+              "    pm.expect(jsonBody).to.be.a('array').and.not.be.empty;",
+              "});",
+              "",
+              "pm.test(\"JSON Schema validation\", () => {",
+              "    pm.expect(jsonBody).to.have.jsonSchema(expectedSchema)",
+              "});",
+              "",
+              "pm.test(\"Verify returned category\", () => {",
+              "    pm.expect(jsonBody).to.have.members(expectedCategory)",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products/categories",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "categories"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get specific Category",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonBody = pm.response.json();",
+              "const expectedCategory = pm.collectionVariables.get(\"category\");",
+              "",
+              "const singleProductSchema = {",
+              "    \"type\": \"object\",",
+              "    \"properties\": {",
+              "        \"id\": {",
+              "            \"type\": \"integer\"",
+              "        },",
+              "        \"title\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"price\": {",
+              "            \"type\": \"number\"",
+              "        },",
+              "        \"description\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"category\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"image\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"rating\": {",
+              "            \"type\": \"object\",",
+              "            \"properties\": {",
+              "                \"rate\": {",
+              "                    \"type\": \"number\"",
+              "                },",
+              "                \"count\": {",
+              "                    \"type\": \"integer\"",
+              "                }",
+              "            },",
+              "            \"required\": [",
+              "                \"rate\",",
+              "                \"count\"",
+              "            ]",
+              "        }",
+              "    },",
+              "    \"required\": [",
+              "        \"id\",",
+              "        \"title\",",
+              "        \"price\",",
+              "        \"description\",",
+              "        \"category\",",
+              "        \"image\",",
+              "        \"rating\"",
+              "    ]",
+              "};",
+              "",
+              "pm.test(\"Response status code should be 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is array and not empty\", () => {",
+              "    pm.expect(jsonBody).to.be.a('array').and.not.be.empty;",
+              "});",
+              "",
+              "pm.test(\"Schema validation for each product\", () => {",
+              "    jsonBody.forEach( (item) => {",
+              "        pm.expect(item).to.be.jsonSchema(singleProductSchema)",
+              "    });",
+              "});",
+              "",
+              "pm.test(\"Validate all returned products belongs to category: \" + expectedCategory, () => {",
+              "    jsonBody.forEach( (item) => {",
+              "        pm.expect(item.category).to.be.eql(expectedCategory)",
+              "    });",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products/category/{{category}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "category",
+            "{{category}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get limited products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonBody = pm.response.json();",
+              "const expectedSchema = {",
+              "    \"type\": \"array\",",
+              "    \"items\": [",
+              "        {",
+              "            \"type\": \"object\",",
+              "            \"properties\": {",
+              "                \"id\": {",
+              "                    \"type\": \"integer\"",
+              "                },",
+              "                \"title\": {",
+              "                    \"type\": \"string\"",
+              "                },",
+              "                \"price\": {",
+              "                    \"type\": \"number\"",
+              "                },",
+              "                \"description\": {",
+              "                    \"type\": \"string\"",
+              "                },",
+              "                \"category\": {",
+              "                    \"type\": \"string\"",
+              "                },",
+              "                \"image\": {",
+              "                    \"type\": \"string\"",
+              "                },",
+              "                \"rating\": {",
+              "                    \"type\": \"object\",",
+              "                    \"properties\": {",
+              "                        \"rate\": {",
+              "                            \"type\": \"number\"",
+              "                        },",
+              "                        \"count\": {",
+              "                            \"type\": \"integer\"",
+              "                        }",
+              "                    },",
+              "                    \"required\": [",
+              "                        \"rate\",",
+              "                        \"count\"",
+              "                    ]",
+              "                }",
+              "            },",
+              "            \"required\": [",
+              "                \"id\",",
+              "                \"title\",",
+              "                \"price\",",
+              "                \"description\",",
+              "                \"category\",",
+              "                \"image\",",
+              "                \"rating\"",
+              "            ]",
+              "        }",
+              "    ]",
+              "};",
+              "",
+              "const singleProductSchema = {",
+              "    \"type\": \"object\",",
+              "    \"properties\": {",
+              "        \"id\": {",
+              "            \"type\": \"integer\"",
+              "        },",
+              "        \"title\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"price\": {",
+              "            \"type\": \"number\"",
+              "        },",
+              "        \"description\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"category\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"image\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"rating\": {",
+              "            \"type\": \"object\",",
+              "            \"properties\": {",
+              "                \"rate\": {",
+              "                    \"type\": \"number\"",
+              "                },",
+              "                \"count\": {",
+              "                    \"type\": \"integer\"",
+              "                }",
+              "            },",
+              "            \"required\": [",
+              "                \"rate\",",
+              "                \"count\"",
+              "            ]",
+              "        }",
+              "    },",
+              "    \"required\": [",
+              "        \"id\",",
+              "        \"title\",",
+              "        \"price\",",
+              "        \"description\",",
+              "        \"category\",",
+              "        \"image\",",
+              "        \"rating\"",
+              "    ]",
+              "};",
+              "",
+              "pm.test(\"Response status code should be 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is array and not empty\", () => {",
+              "    pm.expect(jsonBody).to.be.a('array').and.not.be.empty;",
+              "});",
+              "",
+              "pm.test(\"Schema validation for each product\", () => {",
+              "    jsonBody.forEach( (item) => {",
+              "        pm.expect(item).to.be.jsonSchema(singleProductSchema)",
+              "    });",
+              "});",
+              "",
+              "const totalProduct = pm.collectionVariables.get(\"limit\");",
+              "pm.test(\"Total products is: \" + totalProduct, () => {",
+              "    pm.expect(jsonBody.length).to.be.eql(parseInt(totalProduct));",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products?limit={{limit}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "{{limit}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get sorted products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonBody = pm.response.json();",
+              "const sort = pm.collectionVariables.get(\"sort\")",
+              "const singleProductSchema = {",
+              "    \"type\": \"object\",",
+              "    \"properties\": {",
+              "        \"id\": {",
+              "            \"type\": \"integer\"",
+              "        },",
+              "        \"title\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"price\": {",
+              "            \"type\": \"number\"",
+              "        },",
+              "        \"description\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"category\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"image\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"rating\": {",
+              "            \"type\": \"object\",",
+              "            \"properties\": {",
+              "                \"rate\": {",
+              "                    \"type\": \"number\"",
+              "                },",
+              "                \"count\": {",
+              "                    \"type\": \"integer\"",
+              "                }",
+              "            },",
+              "            \"required\": [",
+              "                \"rate\",",
+              "                \"count\"",
+              "            ]",
+              "        }",
+              "    },",
+              "    \"required\": [",
+              "        \"id\",",
+              "        \"title\",",
+              "        \"price\",",
+              "        \"description\",",
+              "        \"category\",",
+              "        \"image\",",
+              "        \"rating\"",
+              "    ]",
+              "};",
+              "",
+              "pm.test(\"Response status code should be 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is array and not empty\", () => {",
+              "    pm.expect(jsonBody).to.be.a('array').and.not.be.empty;",
+              "});",
+              "",
+              "pm.test(\"Schema validation for each product\", () => {",
+              "    jsonBody.forEach((item) => {",
+              "        pm.expect(item).to.be.jsonSchema(singleProductSchema)",
+              "    });",
+              "});",
+              "",
+              "pm.test(\"Response length is 20 products\", () => {",
+              "    pm.expect(jsonBody.length).to.be.eql(20);",
+              "});",
+              "",
+              "pm.test(\"Verify the product are sorted correctly in order \" + sort, () => {",
+              "    var actualList = [];",
+              "    var sortedList = [];",
+              "",
+              "    jsonBody.forEach((item) => {",
+              "        actualList.push(item.id);",
+              "    });",
+              "    // console.log(\"===== BEFORE SORT: \" + actualList)",
+              "    sortedList = actualList.slice();",
+              "",
+              "    if (sort === \"asc\") {",
+              "        actualList.sort((a, b) => a - b);",
+              "    }",
+              "    else {",
+              "        actualList.sort((a, b) => b - a);",
+              "    }",
+              "    pm.expect(actualList).to.be.eql(sortedList);",
+              "    // console.log(\"===== AFTER SORT: \" + actualList)",
+              "});",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products?sort={{sort}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "sort",
+              "value": "{{sort}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get limited and sorted products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonBody = pm.response.json();",
+              "const sort = pm.collectionVariables.get(\"sort\")",
+              "const singleProductSchema = {",
+              "    \"type\": \"object\",",
+              "    \"properties\": {",
+              "        \"id\": {",
+              "            \"type\": \"integer\"",
+              "        },",
+              "        \"title\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"price\": {",
+              "            \"type\": \"number\"",
+              "        },",
+              "        \"description\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"category\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"image\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"rating\": {",
+              "            \"type\": \"object\",",
+              "            \"properties\": {",
+              "                \"rate\": {",
+              "                    \"type\": \"number\"",
+              "                },",
+              "                \"count\": {",
+              "                    \"type\": \"integer\"",
+              "                }",
+              "            },",
+              "            \"required\": [",
+              "                \"rate\",",
+              "                \"count\"",
+              "            ]",
+              "        }",
+              "    },",
+              "    \"required\": [",
+              "        \"id\",",
+              "        \"title\",",
+              "        \"price\",",
+              "        \"description\",",
+              "        \"category\",",
+              "        \"image\",",
+              "        \"rating\"",
+              "    ]",
+              "};",
+              "",
+              "pm.test(\"Response status code should be 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is array and not empty\", () => {",
+              "    pm.expect(jsonBody).to.be.a('array').and.not.be.empty;",
+              "});",
+              "",
+              "pm.test(\"Schema validation for each product\", () => {",
+              "    jsonBody.forEach((item) => {",
+              "        pm.expect(item).to.be.jsonSchema(singleProductSchema)",
+              "    });",
+              "});",
+              "",
+              "const totalProduct = pm.collectionVariables.get(\"limit\");",
+              "pm.test(\"Total products is: \" + totalProduct, () => {",
+              "    pm.expect(jsonBody.length).to.be.eql(parseInt(totalProduct));",
+              "});",
+              "",
+              "",
+              "pm.test(\"Verify the product are sorted correctly in order \" + sort, () => {",
+              "    var actualList = [];",
+              "    var sortedList = [];",
+              "",
+              "    jsonBody.forEach((item) => {",
+              "        actualList.push(item.id);",
+              "    });",
+              "    // console.log(\"===== BEFORE SORT: \" + actualList)",
+              "    sortedList = actualList.slice();",
+              "",
+              "    if (sort === \"asc\") {",
+              "        actualList.sort((a, b) => a - b);",
+              "    }",
+              "    else {",
+              "        actualList.sort((a, b) => b - a);",
+              "    }",
+              "    pm.expect(actualList).to.be.eql(sortedList);",
+              "    // console.log(\"===== AFTER SORT: \" + actualList)",
+              "});",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products?sort={{sort}}&limit={{limit}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "sort",
+              "value": "{{sort}}"
+            },
+            {
+              "key": "limit",
+              "value": "{{limit}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonBody = pm.response.json();",
+              "const title = pm.collectionVariables.get(\"title\");",
+              "const price = pm.collectionVariables.get(\"price\");",
+              "const description = pm.collectionVariables.get(\"description\");",
+              "const category = pm.collectionVariables.get(\"category\");",
+              "const image = pm.collectionVariables.get(\"image\");",
+              "// const rate = pm.collectionVariables.get(\"rate\");",
+              "// const count = pm.collectionVariables.get(\"count\");",
+              "const expectedSchema = {",
+              "    \"type\": \"object\",",
+              "    \"properties\": {",
+              "        \"id\": {",
+              "            \"type\": \"integer\"",
+              "        },",
+              "        \"title\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"price\": {",
+              "            \"type\": \"number\"",
+              "        },",
+              "        \"description\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"category\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"image\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        // \"rating\": {",
+              "        //     \"type\": \"object\",",
+              "        //     \"properties\": {",
+              "        //         \"rate\": {",
+              "        //             \"type\": \"number\"",
+              "        //         },",
+              "        //         \"count\": {",
+              "        //             \"type\": \"integer\"",
+              "        //         }",
+              "        //     },",
+              "        //     \"required\": [",
+              "        //         \"rate\",",
+              "        //         \"count\"",
+              "        //     ]",
+              "        // }",
+              "    },",
+              "    \"required\": [",
+              "        \"id\",",
+              "        \"title\",",
+              "        \"price\",",
+              "        \"description\",",
+              "        \"category\",",
+              "        \"image\",",
+              "        // \"rating\"",
+              "    ]",
+              "};",
+              "",
+              "pm.test(\"Response status code should be 201\", () => {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"JSON Schema validation\", () => {",
+              "    pm.response.to.have.jsonSchema(expectedSchema);",
+              "});",
+              "",
+              "pm.test(\"Product info should be match\", () => {",
+              "    pm.expect(jsonBody.title).to.be.eql(title);",
+              "    pm.expect(jsonBody.price).to.be.eql(parseFloat(price));",
+              "    pm.expect(jsonBody.description).to.be.eql(description);",
+              "    pm.expect(jsonBody.category).to.be.eql(category);",
+              "    pm.expect(jsonBody.image).to.be.eql(image);",
+              "    // pm.expect(jsonBody.rating.rate).to.be.eql(parseFloat(rate));",
+              "    // pm.expect(jsonBody.rating.count).to.be.eql(parseInt(count));",
+              "});",
+              "",
+              "console.log(\"====== Add product, ID collectionVariables: \" + pm.collectionVariables.get(\"id\"));",
+              "pm.collectionVariables.set(\"id\", jsonBody.id);",
+              "",
+              "console.log(\"====== Add product, ID collectionVariables: \" + pm.collectionVariables.get(\"id\"));",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"title\": \"{{title}}\",\n    \"price\": {{price}},\n    \"description\": \"{{description}}\",\n    \"category\": \"{{category}}\",\n    \"image\": \"{{image}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Single Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// const jsonBody = pm.response.json();",
+              "// const id = pm.collectionVariables.get(\"id\");",
+              "// const title = pm.collectionVariables.get(\"title\");",
+              "// const price = pm.collectionVariables.get(\"price\");",
+              "// const description = pm.collectionVariables.get(\"description\");",
+              "// const category = pm.collectionVariables.get(\"category\");",
+              "// const image = pm.collectionVariables.get(\"image\");",
+              "// const rate = pm.collectionVariables.get(\"rate\");",
+              "// const count = pm.collectionVariables.get(\"count\");",
+              "",
+              "const singleProductSchema = {",
+              "    \"type\": \"object\",",
+              "    \"properties\": {",
+              "        \"id\": {",
+              "            \"type\": \"integer\"",
+              "        },",
+              "        \"title\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"price\": {",
+              "            \"type\": \"number\"",
+              "        },",
+              "        \"description\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"category\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"image\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"rating\": {",
+              "            \"type\": \"object\",",
+              "            \"properties\": {",
+              "                \"rate\": {",
+              "                    \"type\": \"number\"",
+              "                },",
+              "                \"count\": {",
+              "                    \"type\": \"integer\"",
+              "                }",
+              "            },",
+              "            \"required\": [",
+              "                \"rate\",",
+              "                \"count\"",
+              "            ]",
+              "        }",
+              "    },",
+              "    \"required\": [",
+              "        \"id\",",
+              "        \"title\",",
+              "        \"price\",",
+              "        \"description\",",
+              "        \"category\",",
+              "        \"image\",",
+              "        \"rating\"",
+              "    ]",
+              "};",
+              "",
+              "pm.test(\"Response status code should be 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// pm.test(\"Response is object and not empty\", () => {",
+              "//     pm.expect(jsonBody).to.be.a('object').and.not.be.empty;",
+              "// });",
+              "",
+              "// pm.test(\"JSON Schema validation\", () => {",
+              "//     pm.response.to.have.jsonSchema(singleProductSchema);",
+              "// });",
+              "",
+              "// pm.test(\"Product ID should be \" + id, () => {",
+              "//     pm.expect(jsonBody.id).to.be.eql(parseInt(id));",
+              "// });",
+              "",
+              "// pm.test(\"Product info should be match\", () => {",
+              "//     pm.expect(jsonBody.id).to.be.eql(parseInt(id));",
+              "//     pm.expect(jsonBody.title).to.be.eql(title);",
+              "//     pm.expect(jsonBody.price).to.be.eql(parseFloat(price));",
+              "//     pm.expect(jsonBody.description).to.be.eql(description);",
+              "//     pm.expect(jsonBody.category).to.be.eql(category);",
+              "//     pm.expect(jsonBody.image).to.be.eql(image);",
+              "//     pm.expect(jsonBody.rating.rate).to.be.eql(parseFloat(rate));",
+              "//     pm.expect(jsonBody.rating.count).to.be.eql(parseInt(count));",
+              "// });",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonBody = pm.response.json();",
+              "",
+              "const id = pm.collectionVariables.get(\"id\");",
+              "const title = pm.collectionVariables.get(\"title\");",
+              "const price = pm.collectionVariables.get(\"price\");",
+              "const description = pm.collectionVariables.get(\"description\");",
+              "const category = pm.collectionVariables.get(\"category\");",
+              "const image = pm.collectionVariables.get(\"image\");",
+              "",
+              "const expectedSchema = {",
+              "    \"type\": \"object\",",
+              "    \"properties\": {",
+              "        \"id\": {",
+              "            \"type\": \"integer\"",
+              "        },",
+              "        \"title\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"price\": {",
+              "            \"type\": \"number\"",
+              "        },",
+              "        \"description\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"category\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"image\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "    },",
+              "    \"required\": [",
+              "        \"id\",",
+              "        \"title\",",
+              "        \"price\",",
+              "        \"description\",",
+              "        \"category\",",
+              "        \"image\"",
+              "    ]",
+              "};",
+              "",
+              "pm.test(\"Response status code should be 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"JSON Schema validation\", () => {",
+              "    pm.response.to.have.jsonSchema(expectedSchema);",
+              "});",
+              "",
+              "pm.test(\"Product info should be match\", () => {",
+              "    pm.expect(jsonBody.id, \"=== ID ===\").to.be.eql(parseInt(id));",
+              "    pm.expect(jsonBody.title, \"=== title ===\").to.be.eql(title);",
+              "    pm.expect(jsonBody.price, \"=== price ===\").to.be.eql(parseFloat(price));",
+              "    pm.expect(jsonBody.description, \"=== description ===\").to.be.eql(description);",
+              "    pm.expect(jsonBody.category, \"=== category ===\").to.be.eql(category);",
+              "    pm.expect(jsonBody.image, \"=== image ===\").to.be.eql(image);",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "console.log(\"====== Add product, ID collectionVariables: \" + pm.collectionVariables.get(\"id\"));"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"title\": \"{{title}}\",\n    \"price\": {{price}},\n    \"description\": \"{{description}}\",\n    \"category\": \"{{category}}\",\n    \"image\": \"{{image}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update partially product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonBody = pm.response.json();",
+              "",
+              "const id = pm.collectionVariables.get(\"id\");",
+              "const title = pm.collectionVariables.get(\"title\");",
+              "// const price = pm.collectionVariables.get(\"price\");",
+              "const description = pm.collectionVariables.get(\"description\");",
+              "const category = pm.collectionVariables.get(\"category\");",
+              "const image = pm.collectionVariables.get(\"image\");",
+              "",
+              "const expectedSchema = {",
+              "    \"type\": \"object\",",
+              "    \"properties\": {",
+              "        \"id\": {",
+              "            \"type\": \"integer\"",
+              "        },",
+              "        \"title\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        // \"price\": {",
+              "        //     \"type\": \"number\"",
+              "        // },",
+              "        \"description\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"category\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"image\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "    },",
+              "    \"required\": [",
+              "        \"id\",",
+              "        \"title\",",
+              "        // \"price\",",
+              "        \"description\",",
+              "        \"category\",",
+              "        \"image\"",
+              "    ]",
+              "};",
+              "",
+              "pm.test(\"Response status code should be 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"JSON Schema validation\", () => {",
+              "    pm.response.to.have.jsonSchema(expectedSchema);",
+              "});",
+              "",
+              "pm.test(\"Product info should be match\", () => {",
+              "    pm.expect(jsonBody.id).to.be.eql(parseInt(id));",
+              "    pm.expect(jsonBody.title).to.be.eql(title);",
+              "    // pm.expect(jsonBody.price).to.be.eql(parseFloat(price));",
+              "    pm.expect(jsonBody.description).to.be.eql(description);",
+              "    pm.expect(jsonBody.category).to.be.eql(category);",
+              "    pm.expect(jsonBody.image).to.be.eql(image);",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"title\": \"{{title}}\",\n    // \"price\": {{price}},\n    \"description\": \"{{description}}\",\n    \"category\": \"{{category}}\",\n    \"image\": \"{{image}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "",
+              "// const jsonBody = pm.response.json();",
+              "// const title = pm.collectionVariables.get(\"title\");",
+              "// const price = pm.collectionVariables.get(\"price\");",
+              "// const description = pm.collectionVariables.get(\"description\");",
+              "// const category = pm.collectionVariables.get(\"category\");",
+              "// const image = pm.collectionVariables.get(\"image\");",
+              "const expectedSchema = {",
+              "    \"type\": \"object\",",
+              "    \"properties\": {",
+              "        \"id\": {",
+              "            \"type\": \"integer\"",
+              "        },",
+              "        \"title\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"price\": {",
+              "            \"type\": \"number\"",
+              "        },",
+              "        \"description\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"category\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        \"image\": {",
+              "            \"type\": \"string\"",
+              "        },",
+              "        // \"rating\": {",
+              "        //     \"type\": \"object\",",
+              "        //     \"properties\": {",
+              "        //         \"rate\": {",
+              "        //             \"type\": \"number\"",
+              "        //         },",
+              "        //         \"count\": {",
+              "        //             \"type\": \"integer\"",
+              "        //         }",
+              "        //     },",
+              "        //     \"required\": [",
+              "        //         \"rate\",",
+              "        //         \"count\"",
+              "        //     ]",
+              "        // }",
+              "    },",
+              "    \"required\": [",
+              "        \"id\",",
+              "        \"title\",",
+              "        \"price\",",
+              "        \"description\",",
+              "        \"category\",",
+              "        \"image\",",
+              "        // \"rating\"",
+              "    ]",
+              "};",
+              "",
+              "pm.test(\"Response status code should be 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// pm.test(\"JSON Schema validation\", () => {",
+              "//     pm.response.to.have.jsonSchema(expectedSchema);",
+              "// });",
+              "",
+              "// pm.test(\"Product info should be match\", () => {",
+              "//     pm.expect(jsonBody.title).to.be.eql(title);",
+              "//     pm.expect(jsonBody.price).to.be.eql(parseFloat(price));",
+              "//     pm.expect(jsonBody.description).to.be.eql(description);",
+              "//     pm.expect(jsonBody.category).to.be.eql(category);",
+              "//     pm.expect(jsonBody.image).to.be.eql(image);",
+              "// });",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "pm.collectionVariables.set(\"title\", pm.iterationData.get(\"title\"));",
+          "pm.collectionVariables.set(\"price\", pm.iterationData.get(\"price\"));",
+          "pm.collectionVariables.set(\"description\", pm.iterationData.get(\"description\"));",
+          "pm.collectionVariables.set(\"image\", pm.iterationData.get(\"image\"));",
+          "pm.collectionVariables.set(\"category\", pm.iterationData.get(\"category\"));",
+          "pm.collectionVariables.set(\"rate\", pm.iterationData.get(\"rate\"));",
+          "pm.collectionVariables.set(\"count\", pm.iterationData.get(\"count\"));",
+          "",
+          "const limit = pm.variables.replaceIn(\"{{$randomInt}}\") % 20 + 1;",
+          "const order = [\"asc\", \"desc\"];",
+          "const lodash = require(\"lodash\");",
+          "",
+          "pm.collectionVariables.set(\"limit\", limit);",
+          "pm.collectionVariables.set(\"sort\", lodash.sample(order));"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "title",
+      "value": ""
+    },
+    {
+      "key": "price",
+      "value": ""
+    },
+    {
+      "key": "description",
+      "value": ""
+    },
+    {
+      "key": "category",
+      "value": ""
+    },
+    {
+      "key": "image",
+      "value": ""
+    },
+    {
+      "key": "rate",
+      "value": ""
+    },
+    {
+      "key": "count",
+      "value": ""
+    },
+    {
+      "key": "limit",
+      "value": ""
+    },
+    {
+      "key": "sort",
+      "value": ""
+    },
+    {
+      "key": "productId",
+      "value": ""
+    }
+  ]
+}
